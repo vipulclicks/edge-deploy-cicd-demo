@@ -30,7 +30,7 @@ export default function Hero({ buildInfo, isLoading }) {
           </div>
 
           <p className="eyebrow">Fog &amp; Edge Computing</p>
-          <h1>From Git Push to Cloud Deployment.</h1>
+          <h1>From Git Push to Cloud.</h1>
           <p className="hero-description">
             An automated, serverless CI/CD pipeline that builds, tests and
             deploys applications directly from GitHub to AWS.
