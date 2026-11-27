@@ -80,7 +80,7 @@ describe('DeploymentInfo component', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /From Git Push to Cloud Deployment\./i,
+        name: /From Git Push to Cloud\./i,
       })
     ).toBeInTheDocument();
     expect(
