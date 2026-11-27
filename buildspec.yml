@@ -1,0 +1,55 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+    commands:
+      - echo "Verifying Node.js and npm versions..."
+      - node -v
+      - npm -v
+      - echo "Installing dependencies cleanly from package-lock.json..."
+      - npm ci
+
+  pre_build:
+    commands:
+      - echo "Running automated Vitest suite (pipeline stops if any test fails)..."
+      - npm test
+
+  build:
+    commands:
+      - echo "Generating dynamic build metadata in public/build-info.json..."
+      - |
+        node -e '
+        const fs = require("fs");
+        const path = require("path");
+        const metadata = {
+          environment: "aws-codebuild",
+          commit: process.env.CODEBUILD_RESOLVED_SOURCE_VERSION || process.env.CODEBUILD_SOURCE_VERSION || null,
+          buildNumber: process.env.CODEBUILD_BUILD_NUMBER || null,
+          buildId: process.env.CODEBUILD_BUILD_ID || null,
+          builtAt: new Date().toISOString()
+        };
+        const target = path.join(process.cwd(), "public", "build-info.json");
+        fs.writeFileSync(target, JSON.stringify(metadata, null, 2) + "\n", "utf8");
+        console.log("Generated build-info.json:", JSON.stringify(metadata));
+        '
+      - echo "Building production bundle with Vite..."
+      - npm run build
+
+  post_build:
+    commands:
+      - echo "CodeBuild completed successfully."
+      - test -f dist/index.html
+      - test -f dist/build-info.json
+      - ls -la dist
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: dist
+  discard-paths: no
+
+cache:
+  paths:
+    - '/root/.npm/**/*'

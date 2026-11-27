@@ -1,0 +1,41 @@
+flowchart TD
+    GH["GitHub Repository\n(main branch)"] --> CC["AWS CodeConnections\n(GitHub App OAuth)"]
+    CC --> CP["AWS CodePipeline V1\n(EdgeDeploy-Pipeline)"]
+
+    subgraph Stages["Pipeline Stages"]
+        direction TB
+        S1["Stage 1: Source\nDetect commit & fetch SourceArtifact"]
+        S2["Stage 2: Build\nAWS CodeBuild (BUILD_GENERAL1_SMALL, Node.js 22)"]
+        S3["Stage 3: Deploy\nAmazon S3 ExtractFileBeforeDeploy"]
+        S1 --> S2 --> S3
+    end
+
+    CP --> S1
+
+    subgraph BuildSteps["CodeBuild Execution (buildspec.yml)"]
+        direction TB
+        B1["npm ci (lockfile install)"]
+        B2["npm test (Vitest automated gate)"]
+        B3["Generate public/build-info.json"]
+        B4["npm run build (Vite -> dist/)"]
+        B1 --> B2 --> B3 --> B4
+    end
+
+    S2 -. invokes .-> B1
+    B4 -. produces BuildArtifact .-> S3
+
+    S3 --> WB["Amazon S3 Website Bucket\n(Static Website HTTP Endpoint)"]
+    WB --> LIVE["Live EdgeDeploy Website\n(Reads /build-info.json)"]
+
+    subgraph Supporting["Supporting AWS Services"]
+        direction LR
+        AB["Private S3 Artifact Bucket\n(Encrypted, 14-day lifecycle)"]
+        IAM["Least-Privilege IAM Roles\n(CodePipelineRole & CodeBuildRole)"]
+        CW["Amazon CloudWatch Logs\n(/aws/codebuild/EdgeDeploy-Build, 7-day retention)"]
+        SNS["Optional Amazon SNS\n(Email pipeline notifications)"]
+    end
+
+    CP -. stores ZIPs .-> AB
+    CP -. assumes .-> IAM
+    S2 -. writes logs .-> CW
+    CP -. optional alerts .-> SNS
