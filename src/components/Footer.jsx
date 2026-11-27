@@ -19,11 +19,12 @@ export default function Footer() {
             CodeBuild • S3 • CloudFormation
           </span>
           <a
-            href="#deployment"
+            href="https://github.com/vipulclicks/edge-deploy-cicd-demo"
+            target="_blank"
+            rel="noopener noreferrer"
             className="footer-repo-link"
-            title="Configure your GitHub repository URL after creating the remote repository"
           >
-            GitHub Repository (Add URL after git push)
+            GitHub Repository (vipulclicks/edge-deploy-cicd-demo)
           </a>
         </div>
       </div>
