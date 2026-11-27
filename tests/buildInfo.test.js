@@ -112,9 +112,4 @@ describe('formatBuildTimestamp', () => {
       isValid: false,
     });
   });
-
-  // TEMPORARY: Remove after Test 3 verification (Test 4 recovery)
-  it('TEMPORARY TEST 3: intentionally fails to verify CodePipeline blocks Deploy', () => {
-    expect('broken-build').toBe('valid-build');
-  });
 });
