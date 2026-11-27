@@ -25,7 +25,7 @@ export default function Header({ hasAwsMetadata }) {
               />
               <path
                 d="M7 10L16 15L25 10M16 15V27"
-                stroke="#22C55E"
+                stroke="#948979"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"

@@ -6,12 +6,7 @@ export default function TechnologyStack() {
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">Technology Stack</p>
-          <h2>Core Tools &amp; AWS Managed Services</h2>
-          <p className="section-subtitle">
-            Built with a lightweight JavaScript frontend and cost-controlled
-            serverless AWS services—no persistent EC2 build servers, containers,
-            or databases required.
-          </p>
+          <h2>Core Tools &amp; AWS Services</h2>
         </div>
 
         <div className="tech-grid">

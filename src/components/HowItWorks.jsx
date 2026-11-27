@@ -5,12 +5,8 @@ export default function HowItWorks() {
     <section id="workflow" className="section">
       <div className="container">
         <div className="section-heading">
-          <p className="eyebrow">Automated Workflow</p>
-          <h2>How the Serverless Pipeline Works</h2>
-          <p className="section-subtitle">
-            Every push to the <code>main</code> branch triggers a four-step
-            automated release cycle with built-in test gating.
-          </p>
+          <p className="eyebrow">Workflow</p>
+          <h2>How It Works</h2>
         </div>
 
         <div className="steps-grid">

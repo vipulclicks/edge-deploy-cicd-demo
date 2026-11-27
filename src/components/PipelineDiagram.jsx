@@ -95,11 +95,10 @@ export default function PipelineDiagram() {
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">Pipeline Architecture</p>
-          <h2>End-to-End Serverless Delivery Topology</h2>
+          <h2>Serverless Delivery Workflow</h2>
           <p className="section-subtitle">
-            Each stage executes automatically when code is pushed to the main
-            branch. Note: this diagram illustrates the AWS architectural
-            workflow rather than querying live CodePipeline execution APIs.
+            This diagram illustrates the AWS architectural workflow (not live
+            CodePipeline polling).
           </p>
         </div>
 

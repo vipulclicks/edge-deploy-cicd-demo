@@ -47,10 +47,8 @@ export default function DeploymentInfo({ buildInfo, isLoading }) {
           <p className="eyebrow">Deployment Verification</p>
           <h2>Latest Deployed Build Metadata</h2>
           <p className="section-subtitle">
-            This panel reads static metadata packaged during the latest build
-            from <code>/build-info.json</code>. It reflects the deployed artifact
-            state, not an independently queried real-time CodePipeline API
-            status.
+            Loaded from <code>/build-info.json</code> — reflects the latest
+            deployed artifact, not real-time AWS polling.
           </p>
         </div>
 
@@ -65,8 +63,8 @@ export default function DeploymentInfo({ buildInfo, isLoading }) {
               <strong>{badgeText}</strong>
               <p>
                 {isAws
-                  ? 'Verified AWS CodeBuild metadata was injected into this bundle during the CI/CD build phase.'
-                  : 'No AWS CodeBuild metadata is present. In local development, /build-info.json remains a preview placeholder until AWS CodeBuild generates real values.'}
+                  ? 'AWS CodeBuild metadata packaged with this deployment.'
+                  : 'Local preview placeholder — deploy via AWS CodePipeline to populate /build-info.json.'}
               </p>
             </div>
           </div>

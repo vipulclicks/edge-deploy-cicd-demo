@@ -1,4 +1,4 @@
-import { AWS_METADATA_LABEL, LOCAL_PREVIEW_LABEL } from '../hooks/useBuildInfo';
+import { LOCAL_PREVIEW_LABEL } from '../hooks/useBuildInfo';
 
 const HERO_FLOW_NODES = [
   { label: 'GitHub Push', sub: 'main branch' },
@@ -29,7 +29,7 @@ export default function Hero({ buildInfo, isLoading }) {
             <span>{badgeText}</span>
           </div>
 
-          <p className="eyebrow">Fog &amp; Edge Computing • Serverless DevOps MVP</p>
+          <p className="eyebrow">Fog &amp; Edge Computing</p>
           <h1>From Git Push to Cloud Deployment.</h1>
           <p className="hero-description">
             An automated, serverless CI/CD pipeline that builds, tests and
@@ -38,18 +38,12 @@ export default function Hero({ buildInfo, isLoading }) {
 
           <div className="hero-actions">
             <a href="#deployment" className="btn btn-primary">
-              Inspect Build Metadata
+              Build Metadata
             </a>
             <a href="#architecture" className="btn btn-secondary">
-              View Pipeline Architecture
+              Architecture
             </a>
           </div>
-
-          <p className="hero-note">
-            {isAws
-              ? `Displaying deployed metadata from ${buildInfo.metadataSource} (${AWS_METADATA_LABEL}).`
-              : 'Running without AWS deployment metadata. Deploy via AWS CodePipeline to populate /build-info.json automatically.'}
-          </p>
         </div>
 
         <aside
@@ -57,7 +51,7 @@ export default function Hero({ buildInfo, isLoading }) {
           aria-label="GitHub to AWS automated delivery flow"
         >
           <div className="visual-card-header">
-            <span className="mono-label">GitHub → AWS Delivery Path</span>
+            <span className="mono-label">GitHub → AWS Delivery</span>
             <span className="visual-pill">Serverless V1</span>
           </div>
 
@@ -72,11 +66,6 @@ export default function Hero({ buildInfo, isLoading }) {
               </li>
             ))}
           </ol>
-
-          <div className="visual-card-footer">
-            <span>Zero persistent build servers</span>
-            <span>Automated Vitest gate</span>
-          </div>
         </aside>
       </div>
     </section>
