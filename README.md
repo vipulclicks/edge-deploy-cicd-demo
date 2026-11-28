@@ -9,6 +9,16 @@
 
 ---
 
+## Working Demo Video
+
+> [!IMPORTANT]
+> **Watch the End-to-End Working Demo:**  
+> [Watch EdgeDeploy Live CI/CD Demo Video (Google Drive)](https://drive.google.com/file/d/1R37lsy0QKm_iuH55EEz-IsS3uWzcppXB/view?usp=sharing)
+>
+> Demonstrates automated Git push triggers, Vitest test gating, AWS CodeBuild compilation, and live Amazon S3 static website deployment.
+
+---
+
 ## Overview
 
 **EdgeDeploy** demonstrates a serverless Continuous Integration and Continuous Deployment (CI/CD) pipeline on AWS. Every push to the `main` branch on GitHub automatically triggers tests, builds the React + Vite application with Node.js 22, injects real build metadata into `/build-info.json`, and deploys the static site to Amazon S3.
