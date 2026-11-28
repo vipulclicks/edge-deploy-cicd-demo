@@ -1,4 +1,4 @@
-# EdgeDeploy — Serverless CI/CD Pipeline
+# EdgeDeploy: Serverless CI/CD Pipeline
 
 **Academic Project — Fog and Edge Computing**
 
